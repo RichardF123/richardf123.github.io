@@ -61,6 +61,9 @@
 
         document.title = doc.title || document.title;
         document.body.className = doc.body.className;
+        const navigation = document.querySelector('.navbar-start');
+        const nextNavigation = doc.querySelector('.navbar-start');
+        if (navigation && nextNavigation) navigation.replaceWith(nextNavigation);
         currentContent.replaceWith(nextContent);
         runContentEnhancements(nextContent);
 
@@ -125,6 +128,9 @@
     });
 
     window.addEventListener('popstate', function() {
+        // Keep the biography's language target attached on same-page hash changes.
+        if (window.location.pathname === '/' && document.querySelector('.personal-biography') &&
+            ['', '#about-zh', '#about-en'].includes(window.location.hash)) return;
         navigate(new URL(window.location.href), { history: false });
     });
 

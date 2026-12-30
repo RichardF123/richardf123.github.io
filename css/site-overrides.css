@@ -5663,14 +5663,6 @@ body .content figure.pj-intro__art {
   }
 }
 @media screen and (max-width: 640px) {
-  body.is-focus-page:has(.pj-projects) > .section > .container,
-  body.is-focus-page:has(.pj-projects) .columns {
-    box-sizing: border-box;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
-    max-width: 100% !important;
-    width: 100% !important;
-  }
   body.is-focus-page:has(.pj-projects) main.column-main {
     box-sizing: border-box;
     flex-basis: 100%;
@@ -5873,6 +5865,293 @@ body.is-about-profile main.column-main > .card > .article > .title {
 }
 .about-profile__section--en p {
   line-height: 1.9;
+}
+.personal-biography .about-profile__section {
+  max-width: 100%;
+  padding-inline: clamp(1rem, 4%, 3rem);
+}
+.personal-biography .about-profile__section a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+body:has(.personal-biography) {
+ background: #fcf9f1 !important;
+ color: #302820 !important;
+}
+body:has(.personal-biography)::before,body:has(.personal-biography) .column-left,body:has(.personal-biography) .column-right {display:none!important}
+body.is-personal-home:has(.personal-biography) > .section,body.is-personal-home:has(.personal-biography) > .section > .container,body.is-personal-home:has(.personal-biography) .columns,body.is-personal-home:has(.personal-biography) #site-main {
+ display:block!important; width:100%!important; max-width:none!important; margin:0!important; padding:0!important;
+}
+.personal-biography {font-family:"Noto Serif SC",Georgia,serif}
+.folio-view {position:relative; margin:0}
+.folio-view img {width:100%;object-fit:cover;display:block}
+body:is(:has(.personal-biography),.is-folio-index,.is-reading-post) {
+ --folio-bar:64px;
+}
+body:is(:has(.personal-biography),.is-folio-index,.is-reading-post) .navbar.navbar-main {
+ position:absolute!important;top:0;width:100%;z-index:20;
+ height:var(--folio-bar)!important;min-height:0!important;
+ margin:0!important;padding:0!important;
+ backdrop-filter:none!important;background-color:transparent!important;background-image:linear-gradient(#fffaf0c9,#fffaf09c 62%,#fffaf058)!important;
+ border:0!important;box-shadow:none!important;
+}
+body:is(:has(.personal-biography),.is-folio-index,.is-reading-post) .navbar.navbar-main::before {
+ content:"";position:absolute;inset:0;background:#fcf9f1;opacity:0;pointer-events:none;z-index:-1;
+}
+@supports (animation-timeline:scroll()) {
+ body:is(:has(.personal-biography),.is-folio-index,.is-reading-post) .navbar.navbar-main {position:fixed!important}
+ body:is(:has(.personal-biography),.is-folio-index,.is-reading-post) .navbar.navbar-main::before {animation:folio-nav-solid linear both;animation-timeline:scroll(root);animation-range:0px 140px}
+ @keyframes folio-nav-solid {from{opacity:0}to{opacity:1}}
+}
+body:is(:has(.personal-biography),.is-folio-index,.is-reading-post) .navbar.navbar-main::after {
+ content:"";display:block;position:absolute;top:100%;left:0;width:100%;height:38px;
+ background:linear-gradient(#fffaf058,transparent);opacity:1;pointer-events:none;
+}
+body:is(:has(.personal-biography),.is-folio-index,.is-reading-post) .navbar-main :is(.navbar-container,.navbar-menu,.navbar-start,.navbar-brand,.navbar-end){
+ display:flex!important;align-items:center;flex-wrap:nowrap!important;
+ background:transparent!important;box-shadow:none!important;
+ padding:0!important;margin-block:0!important;min-height:0!important;height:100%;
+}
+body:is(:has(.personal-biography),.is-folio-index,.is-reading-post) .navbar-main .navbar-container{width:88%!important;max-width:1100px!important;margin-inline:auto!important}
+body:is(:has(.personal-biography),.is-folio-index,.is-reading-post) .navbar-main .navbar-menu{flex:1;justify-content:space-between}
+body:is(:has(.personal-biography),.is-folio-index,.is-reading-post) .navbar-main .navbar-start{gap:24px}
+body:is(:has(.personal-biography),.is-folio-index,.is-reading-post) .navbar-main .navbar-brand{margin-right:30px!important}
+body:is(:has(.personal-biography),.is-folio-index,.is-reading-post) .navbar-main .navbar-item{
+ display:flex!important;align-items:center;padding:0!important;min-height:42px;min-width:22px;
+ background:transparent!important;color:#302418!important;font-weight:700;
+ border-radius:0!important;text-shadow:0 0 5px #fffaf0,0 0 10px #fffaf0!important;
+}
+body:is(:has(.personal-biography),.is-folio-index,.is-reading-post) .navbar-start .navbar-item:is(:hover,.is-active) {
+ color:#883e29!important;text-decoration:underline!important;text-underline-offset:8px;text-decoration-thickness:2px!important;
+}
+.personal-biography .folio-view img {height:calc(clamp(240px,23vw,400px) + var(--folio-bar));object-position:center 50%}
+@media(max-width:768px){
+ body:is(:has(.personal-biography),.is-folio-index,.is-reading-post){--folio-bar:52px}
+ body:is(:has(.personal-biography),.is-folio-index,.is-reading-post) .navbar-main .navbar-container{width:94%!important}
+ body:is(:has(.personal-biography),.is-folio-index,.is-reading-post) .navbar-main .navbar-start{gap:0;justify-content:space-between;flex:1}
+ body:is(:has(.personal-biography),.is-folio-index,.is-reading-post) .navbar-main .navbar-end{margin-left:16px!important}
+ body:is(:has(.personal-biography),.is-folio-index,.is-reading-post) .navbar-main .navbar-brand{margin-right:16px!important}
+ .personal-biography .folio-view img{height:260px}
+}
+@media(max-width:480px){
+ body:is(:has(.personal-biography),.is-folio-index,.is-reading-post) .navbar-main .navbar-brand{display:none!important}
+ body:is(:has(.personal-biography),.is-folio-index,.is-reading-post) .navbar-main .navbar-item{font-size:14px!important}
+ .personal-biography .folio-view img{height:226px}
+}
+body:is(.is-folio-index,.is-reading-post) {background:#fcf9f1!important;color:#382b21!important}
+body:is(.is-folio-index,.is-reading-post)::before {display:none}
+body.is-reading-post .navbar.navbar-main {background:#fcf9f1!important;border-bottom:1px solid #dccfb8!important}
+body.is-reading-post .navbar.navbar-main::after {display:none}
+body.is-reading-post>.section {padding-top:calc(var(--folio-bar) + 26px)!important}
+body.is-folio-index>.section {padding:0 0 52px!important}
+.folio-section .folio-view img {height:clamp(246px,22vw,360px)}
+.folio-section .folio-view figcaption a {color:#fff9ee!important;text-decoration:none}
+.folio-section>header {width:min(1100px,88%);margin:36px auto 18px;display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #977e5e;padding-bottom:14px}
+.folio-section h1 {font:600 32px/1.45 "Noto Serif SC",Georgia,serif;color:#352519}
+.folio-section header a,.project-links a {color:#853b27!important;font-size:16px}
+body.is-folio-index>.section>.container {width:min(1100px,88%)!important;max-width:1100px!important;margin:auto!important}
+body.is-folio-index .columns {margin:0!important}
+body.is-folio-index.is-focus-page #site-main {width:100%!important;max-width:100%!important;flex:1;padding:0!important}
+body.is-folio-index:not(.is-focus-page) #site-main {padding-right:0!important}
+body:is(.is-folio-index,.is-reading-post) .card,body:is(.is-folio-index,.is-reading-post) .widget,body:is(.is-folio-index,.is-reading-post) .card>.card-content {background:transparent!important;box-shadow:none!important;border:0!important;outline:none!important}
+body:is(.is-folio-index,.is-reading-post) .card::before,body:is(.is-folio-index,.is-reading-post) .card::after,body:is(.is-folio-index,.is-reading-post) .widget::before,body:is(.is-folio-index,.is-reading-post) .widget::after {display:none!important}
+body.is-folio-index.is-focus-page #site-main>.card>.card-content {padding:0!important}
+body.is-folio-index #site-main .article:has(.pj-projects)>.title,body.is-folio-index #site-main .article:has(.friends-route-list)>.title {display:none!important}
+body.is-folio-index #site-main .card:has(.article .article-meta) {border-bottom:1px solid #ddcfb8!important;border-radius:0!important}
+body.is-folio-index #site-main .article:has(.article-meta) .content {border:0!important;box-shadow:none!important;padding:0!important}
+body.is-folio-index .column-left,body.is-folio-index .column-right {padding-top:0!important}
+body.is-folio-index .column-right {display:none!important}
+body.is-folio-index.is-home-list .column-left {padding-left:0!important}
+body.is-folio-index .interactive-course-entry--home {margin-top:0!important;border-top:0!important}
+body.is-folio-index .course-note-group {margin:30px 0 40px}
+body.is-folio-index .course-note-group__header h2 {font-size:22px}
+body.is-folio-index .course-note-group__header p {color:#675445;font-size:15px}
+body.is-folio-index .course-note-grid {gap:0 38px}
+body.is-folio-index .course-note-card,body.is-folio-index .course-note-interactive,body.is-folio-index .tag-section,body.is-folio-index .friends-route-card,body.is-folio-index .friends-exchange-lite,body.is-folio-index .pj-case {
+ background:transparent!important;border:none!important;border-bottom:1px solid #d9cbb3!important;
+ border-radius:0!important;box-shadow:none!important
+}
+body.is-folio-index .course-note-card {padding:20px 0!important}
+body.is-folio-index .course-note-card h3 {color:#30241c;font-size:18px;line-height:1.7}
+body.is-folio-index .course-note-card__meta {font-size:14px;color:#725b45}
+body.is-folio-index .course-note-card__code,body.is-folio-index .friends-route-domain {color:#8a452e!important;font-size:15px}
+body.is-folio-index .friends-route-list {gap:0 40px;margin:0 0 40px}
+body.is-folio-index .friends-route-card {padding:24px 4px!important}
+body.is-folio-index .friends-route-card strong {font-size:21px;color:#34261e}
+body.is-folio-index .friends-route-card em {font-size:16px;color:#69513f}
+body.is-folio-index .friends-exchange-lite {padding:0!important;scroll-margin-top:95px}
+body.is-folio-index .friends-exchange-lite pre {background:#f3eddf!important;color:#4b3729!important;padding:22px!important}
+body.is-folio-index .tag-section {padding:20px 0}
+body.is-folio-index .tag-section-grid {gap:12px 40px}
+body.is-folio-index .tag-section h2 {font-size:21px;color:#39251a}
+body.is-folio-index .tag-section p {font-size:15px;color:#64503d}
+body.is-folio-index .tag-chip {font-size:15px;color:#733720!important;border-color:#d8c5ac!important;background:#fffdf5!important}
+body.is-folio-index .pj-projects {max-width:none;margin:0}
+body.is-folio-index .project-links {display:flex;gap:24px;margin-bottom:18px}
+body.is-folio-index .pj-case {scroll-margin-top:90px;padding:24px 0!important}
+body.is-folio-index .pj-index {background:transparent!important}
+body.is-folio-index .pj-outcome {background:#f4eddd!important}
+body.is-folio-index #site-main .widget .menu-list {display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
+body.is-folio-index #site-main .widget .menu-list a {border-bottom:1px solid #ddcfb8!important;font-size:19px!important;padding:18px 0!important}
+body.is-folio-index #site-main .widget .menu-label {display:none}
+body.is-folio-index #site-main .widget .menu-list .tag {font-size:16px!important;color:#77432d!important;background:none!important}
+body.is-folio-index #site-main :is(.friends-route-card,.course-note-card,.menu-list a,.tag-chip,.pj-index a):hover {background:#f6efe1!important}
+body.is-folio-index .timeline .media {padding:14px 0}
+body.is-folio-index .timeline .title {font-size:18px!important}
+body:is(.is-folio-index,.is-personal-home,.is-reading-post) footer.footer {background:#f4eedf!important;color:#5b493b!important;border-top:1px solid #deceb6}
+body:is(.is-folio-index,.is-personal-home,.is-reading-post) footer.footer :is(a,p,span,div,i) {color:#684331!important}
+@media(max-width:768px){
+ .folio-section .folio-view img {height:200px}
+ .folio-section>header {margin:24px auto 12px;padding-bottom:10px}
+ .folio-section h1 {font-size:26px}
+ .folio-section header a {font-size:14px}
+ body.is-folio-index #site-main .widget .menu-list {grid-template-columns:1fr}
+ body.is-folio-index #site-main {padding:0!important}
+ body.is-folio-index .friends-route-list,body.is-folio-index .course-note-grid {grid-template-columns:1fr}
+ body.is-folio-index .course-note-card h3 {font-size:17px}
+ body.is-folio-index .friends-route-card strong {font-size:18px}
+}
+body.is-folio-index #site-main>.card>.article>.content,body.is-reading-post #site-main>.card>.article>.content,body.is-folio-index #site-main>.card.widget>.card-content,body.is-reading-post .column-right .card.widget>.card-content,body.is-folio-index #site-main>.card.widget,body.is-reading-post .column-right .card.widget,body.is-folio-index #site-main>.card {
+ background:transparent!important;box-shadow:none!important;outline:none!important;border:none!important
+}
+body.is-folio-index #site-main>.card>.article>.content {padding:0!important;margin:0!important}
+body.is-folio-index #site-main .card.widget .card-content::before,body.is-folio-index #site-main .card.widget .card-content::after,body.is-reading-post .column-right .widget .card-content::before,body.is-reading-post .column-right .widget .card-content::after,body:is(.is-folio-index,.is-reading-post) #site-main>.card>.article>.content::before,body:is(.is-folio-index,.is-reading-post) #site-main>.card>.article>.content::after {display:none!important}
+body.is-folio-index .course-note-group:first-child {margin-top:0;border-top:0;padding-top:0}
+body.is-folio-index .course-note-group__header {border-top:0!important}
+body.is-folio-index .folio-view figcaption {font-size:13px;max-width:92%}
+body.is-folio-index .folio-view figcaption a {color:#fffaf1!important}
+body.is-folio-index #site-main .course-note-card h3 {color:#34281f!important;font-size:18px!important}
+body.is-folio-index #site-main .friends-route-card em {color:#554638!important;font-size:16px!important}
+body.is-folio-index #site-main .tag-section h2 {font-size:21px!important}
+body.is-folio-index #site-main .tag-section p {font-size:15px!important}
+body.is-folio-index #site-main .tag-chip {font-size:15px!important}
+body.is-folio-index .pj-projects .pj-case__head h2 {text-transform:none!important}
+body.is-folio-index .folio-section header a {white-space:nowrap}
+body.is-folio-index #site-main .course-note-card:hover h3 {color:#803a27!important}
+.folio-articles {--crop:34%}
+.folio-friends {--crop:23%}
+.folio-categories {--crop:0%}
+.folio-tags {--crop:35%}
+.folio-projects {--crop:64%}
+.folio-archives {--crop:58%}
+.folio-course-notes {--crop:47%}
+body.is-folio-index .folio-section .folio-view img {object-position:center var(--crop,50%)}
+body.is-folio-index .folio-section .folio-view {background:#f6edda}
+body.is-folio-index .pj-projects {width:100%!important;margin:0!important;padding:0!important}
+body.is-folio-index .pj-index {margin-top:0!important}
+body.is-folio-index.is-home-list #site-main .article:not(.is-art-open) .content {max-width:59%!important;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden!important;margin:14px 0!important}
+body.is-folio-index.is-home-list #site-main .article:not(.is-art-open) .content p {margin:0!important}
+body.is-folio-index.is-home-list #site-main .article:not(.is-art-open)::after {mask-image:linear-gradient(to right,transparent 12%,black 87%)!important}
+body.is-folio-index #site-main .article .article-more {background:none!important;color:#873d26!important;border:0!important;padding:0!important;box-shadow:none!important;font-size:15px!important}
+body.is-folio-index #site-main .article .article-more::after {content:" →"}
+body.is-folio-index #site-main .article .article-meta .level-item:nth-child(2) {display:none}
+@media(max-width:1023px){
+ body.is-reading-post>.section>.container>.columns {display:block!important}
+ body.is-reading-post #site-main {width:100%!important;height:auto!important;max-width:none!important;overflow:visible!important}
+ body.is-folio-index>.section>.container {width:88%!important;max-width:88%!important;padding:0!important}
+ body.is-folio-index #site-main>.card {width:100%!important;max-width:100%!important}
+ body.is-folio-index #site-main .pj-index {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ body.is-folio-index .folio-friends {--crop:27%}
+}
+@media(max-width:768px){
+ body.is-folio-index .folio-categories .folio-view img{height:245px;padding-top:32px;mask-image:linear-gradient(transparent 12%,black 22%)}
+ body.is-folio-index .folio-friends {--crop:24%}
+ body.is-folio-index .folio-projects {--crop:80%}
+ body.is-folio-index.is-home-list #site-main .article:not(.is-art-open)::after {width:42%!important;opacity:.88!important;mask-image:linear-gradient(to right,transparent 10%,black 100%)!important}
+ body.is-folio-index.is-home-list #site-main .article:not(.is-art-open) .content {max-width:71%!important;font-size:15px!important}
+ body.is-folio-index #site-main .article .article-meta .level-item:nth-child(n+3){display:none!important}
+ body.is-folio-index #site-main .article .article-meta .level-left {justify-content:flex-start!important}
+ body.is-folio-index #site-main .article .title {font-size:19px!important;line-height:1.55!important}
+ body.is-folio-index #site-main .pj-index a {min-width:0;padding:12px 4px!important}
+ body.is-folio-index #site-main .pj-index strong {overflow-wrap:anywhere}
+ body.is-folio-index .folio-section .folio-view figcaption {font-size:11px;bottom:6px;padding:2px 6px}
+}
+body.is-folio-index.is-home-list #site-main .article:not(.is-art-open) .title {max-width:65%!important;text-wrap:balance}
+body.is-folio-index.is-home-list #site-main .article .article-meta .level-left {justify-content:flex-start!important;margin-left:0!important}
+body.is-folio-index.is-home-list #site-main .article .article-meta {justify-content:flex-start!important}
+body.is-folio-index.is-home-list #site-main .article:not(.is-art-open) .content {max-width:64%!important}
+body.is-folio-index .folio-section .folio-view figcaption a {font:italic 14px Georgia!important}
+@media(max-width:768px){
+ body.is-folio-index.is-home-list #site-main .article:not(.is-art-open) .title {max-width:77%!important}
+ body.is-folio-index .folio-section .folio-view figcaption a {font-size:11px!important}
+}
+.folio-view figcaption {position:absolute;bottom:12px;right:2%;background:#26190fc4;color:#fff6db;padding:3px 10px;font:italic 14px/1.6 Georgia}
+.folio {width:min(1100px,88%);margin:0 auto 4rem}
+.folio a {color:#883f2d!important;text-decoration:none!important}
+.folio a:hover {color:#4c2114!important;text-decoration:underline!important;text-underline-offset:5px}
+.folio-profile {display:grid;grid-template-columns: 42% 1fr;align-items:center;padding:56px 0;gap:4%}
+.folio-profile header {display:flex;align-items:center;gap:22px}
+.folio-profile img {width:106px;height:106px;object-fit:cover;border-radius:50%;outline:1px solid #beaa86;outline-offset:4px}
+.folio h1 {font:normal 38px/1.12 Georgia,serif;color:#31231c;margin:0 0 9px}
+.personal-biography .folio-copy nav a,.personal-biography .folio-picks header a {color:#813925!important}
+.folio-picks strong {text-wrap:balance}
+.folio-profile header p {font:16px/1.5 Georgia;color:#705941}
+.folio-copy {font-size:17px;line-height:1.85}
+.folio-copy p {margin:0 0 12px}
+.folio-copy nav {display:flex;gap:12px 26px;flex-wrap:wrap;margin-top:18px;font-size:16px}
+.folio-copy [id] {scroll-margin-top:250px}
+.folio-picks header,.folio-picks>a {display:flex;align-items:center}
+.folio-picks header,.folio-years header {justify-content:space-between;border-bottom:1px solid #846b52;padding-bottom:13px}
+.folio-years {margin-top:50px}
+.folio-years header,.folio-years fieldset {display:flex;align-items:center}
+.folio-years fieldset {border:none;padding:0;margin:0;gap:20px}
+.folio-years label {position:relative;cursor:pointer;padding:10px 3px;font:18px Georgia,serif;color:#674e38}
+.folio-years input {position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.folio-years label:has(:focus-visible) {outline:2px solid #91462d;outline-offset:2px}
+.folio-years label:has(:checked),.folio-years label:hover {color:#883f2d;text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:2px}
+.folio-years>div {display:grid}
+.folio-years figure {position:relative;grid-area:1/1;display:flex;visibility:hidden;min-height:216px;flex-direction:column;justify-content:center;padding:28px 37% 28px 54px;margin:0;border-bottom:1px solid #decfb8}
+.folio-years:has(input[value="2023"]:checked) figure:first-child,.folio-years:has(input[value="2024"]:checked) figure:nth-child(2),.folio-years:has(input[value="2026"]:checked) figure:last-child {visibility:visible;animation-name:folio-turn}
+.folio-years blockquote {position:relative;font-size:20px;line-height:1.85;margin:0;color:#36261d;text-wrap:pretty}
+.folio-years blockquote:before {content:"“";position:absolute;left:-52px;top:-13px;font:74px/1 Georgia;color:#b3905f}
+.folio-years figcaption {display:flex;gap:18px;align-items:center;margin-top:20px;font-size:16px}
+.folio-years time {color:#69523b;font:15px Georgia}
+.folio-print {position:absolute;inset:0 0 0 auto;width:35%}
+.folio-print img {width:100%;height:100%;object-fit:cover;mask-image:linear-gradient(90deg,transparent,#000 53%)}
+.folio-print small {position:absolute;right:8px;bottom:8px;padding:2px 7px;color:#fff9eb;background:#231609cc;font-size:12px}
+@media(prefers-reduced-motion:no-preference){
+ .folio-years figure {animation-duration:.42s;animation-timing-function:ease-out}
+ @keyframes folio-turn {from{opacity:.25;transform:translateY(5px)}}
+}
+@media(max-width:740px){
+ .folio-years{margin-top:32px}
+ .folio-years fieldset{gap:8px}
+ .folio-years label{font-size:16px}
+ .folio-years figure{padding:20px 0 0;justify-content:flex-start}
+ .folio-years blockquote{font-size:17px;padding-left:30px}
+ .folio-years blockquote:before{left:0;top:-4px;font-size:44px}
+ .folio-years figcaption{margin:12px 0 18px 30px;gap:10px;flex-wrap:wrap;font-size:14px}
+ .folio-print{position:relative;width:100%;height:140px;margin-top:auto}
+ .folio-print img{mask-image:none}
+}
+.folio h2 {font-size:24px;font-weight:600}
+.folio-picks>a {gap:24px;border-bottom:1px solid #decfb8;padding:14px 0;transition:background .2s}
+.folio-picks>a:hover {background:#f7efdf;text-decoration:none!important}
+.folio-picks strong {font-size:18px;color:#3a2921;font-weight:500;flex:1}
+.folio-picks img {width:82px;height:52px;object-fit:cover;object-position:center 38%}
+.folio-picks span {color:#725b45;font-size:15px}
+.folio-picks>a::after {content:"→";font-size:20px}
+@media(max-width:1200px){
+ .folio h1{font-size:31px}
+ .folio-profile img{width:76px;height:76px}
+ .folio-profile{grid-template-columns:42% 1fr}
+}
+@media(max-width:880px){
+ .folio-profile{display:block;padding:32px 0}
+ .folio-profile header{margin-bottom:28px}
+ .folio-copy{font-size:16px}
+}
+@media(max-width:580px){
+ .folio-view figcaption{font-size:11px;bottom:6px}
+ .folio-profile img{width:64px;height:64px}
+ .folio h1{font-size:27px}
+ .folio-profile header p{font-size:14px}
+ .folio-copy nav{font-size:14px;gap:10px 15px}
+ .folio-picks span{display:none}
+ .folio-picks img{width:58px;height:54px}
+ .folio-picks strong{font-size:16px}
+ .folio-picks>a{gap:12px}
 }
 /* Replace the old war banner with a quiet ex-libris profile panel. */
 .widget[data-type="profile"],
@@ -6390,7 +6669,6 @@ body.is-home-list main.column-main > .card:has(> article.article):hover {
   .home-personal-intro__art {
     aspect-ratio: 16/9;
     min-height: 0;
-    order: -1;
   }
 }
 @media screen and (max-width: 520px) {
